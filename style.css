@@ -399,54 +399,6 @@ a:hover {
   font-weight: 700;
 }
 
-.major-strip {
-  margin-top: 0.9rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.major-strip-title {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.major-strip-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-muted);
-}
-
-.major-item {
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.major-item:hover,
-.major-item:focus-visible {
-  background: var(--surface-subtle);
-  color: var(--ink);
-}
-
-.major-strip-items span b {
-  color: var(--band-high);
-  font-weight: 700;
-  margin-left: 0.25rem;
-}
-
 .footnote {
   margin-top: 1.5rem;
   padding-top: 1.125rem;

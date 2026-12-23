@@ -28,4 +28,4 @@ Visualisasi ini digunakan untuk membandingkan frekuensi episentrum pada 12 wilay
 Visualisasi ini digunakan untuk menunjukkan proporsi gempa berdasarkan kedalaman, yaitu dangkal <70 km sebanyak 4.020 gempa atau 75,3%, menengah 70–300 km sebanyak 1.210 gempa atau 22,7%, dan dalam >300 km sebanyak 112 gempa atau 2,1%.
 
 ### 4. Stacked Bar Chart: Gempa per Tahun menurut Magnitudo
-Visualisasi ini digunakan untuk membandingkan jumlah gempa tiap tahun dari 2020 hingga 2026 berdasarkan kelas M 4,5–4,9, M 5,0–5,9, dan M 6,0+, dilengkapi ringkasan gempa besar M ≥ 6,0 per tahun dan detail statistik saat hover.
+Visualisasi ini digunakan untuk membandingkan jumlah gempa tiap tahun dari 2020 hingga 2026 berdasarkan kelas M 4,5–4,9, M 5,0–5,9, dan M 6,0+, lengkap dengan detail statistik saat hover.

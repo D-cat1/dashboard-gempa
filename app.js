@@ -109,7 +109,6 @@
     statPuncak: document.getElementById("statPuncak"),
     legendKedalaman: document.getElementById("legendKedalaman"),
     legendTahunan: document.getElementById("legendTahunan"),
-    majorStrip: document.getElementById("majorStrip"),
     liveStatus: document.getElementById("live-status"),
   };
 
@@ -434,28 +433,6 @@
           `<li><span class="swatch" style="background:${s.color}"></span>${s.label} <b>${fmtN(s.total)}</b></li>`
       )
       .join("");
-
-    const majorItems = thn.labels
-      .map((yr, i) => `<span class="major-item" data-index="${i}" tabindex="0">${yr}:<b>${fmtN(thn.besar[i])}</b></span>`)
-      .join("");
-    els.majorStrip.innerHTML =
-      `<span class="major-strip-title"><span class="swatch" style="background:${colors.bandHigh}"></span>M ≥ 6,0 per tahun</span>` +
-      `<div class="major-strip-items">${majorItems}</div>`;
-
-    els.majorStrip.querySelectorAll(".major-item").forEach((el) => {
-      const idx = Number(el.dataset.index);
-      const show = () => {
-        const visibleEls = chartTahunan.data.datasets
-          .map((_, di) => (chartTahunan.isDatasetVisible(di) ? { datasetIndex: di, index: idx } : null))
-          .filter(Boolean);
-        setChartHighlight(chartTahunan, visibleEls);
-      };
-      const clear = () => setChartHighlight(chartTahunan, []);
-      el.addEventListener("mouseenter", show);
-      el.addEventListener("focus", show);
-      el.addEventListener("mouseleave", clear);
-      el.addEventListener("blur", clear);
-    });
   }
 
   function applyView(viewKey, announce) {
@@ -464,7 +441,7 @@
     const { kpi, bulanan, wilayah, kedalaman, tahunan } = currentView;
 
     els.kpiTotal.textContent = fmtN(kpi.total);
-    els.kpiTotalNote.textContent = `${currentView.label} (2020–2026)`;
+    els.kpiTotalNote.textContent = `Kejadian ${currentView.label}`;
     els.kpiTerkuat.textContent = `M ${fmtMag(kpi.terkuatMag)}`;
     els.kpiTerkuatNote.textContent = `${kpi.terkuatTempat}, ${shortMonth(kpi.terkuatTanggal)} (${fmtN(kpi.terkuatKedalaman)} km)`;
     els.kpiTsunami.textContent = fmtN(kpi.tsunami);
