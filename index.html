@@ -3,95 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Gempa Indonesia</title>
-  <meta name="description" content="Dashboard aktivitas gempa bumi Indonesia 2020-2026 dari katalog USGS: wilayah paling aktif, tren bulanan, kategori kedalaman, dan kelas magnitudo." />
+  <title>Dashboard Gempa Indonesia (2020–2026)</title>
+  <meta name="description" content="Dashboard aktivitas gempa bumi Indonesia 2020–2026 dari katalog USGS ComCat." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">USGS Earthquake Catalog · 2020-2026</p>
-      <h1>Dashboard Gempa Indonesia</h1>
-      <p class="lede">
-        Aktivitas gempa bumi bermagnitudo 4,5 ke atas di wilayah Indonesia selama tujuh tahun:
-        di mana paling sering terjadi, bagaimana kejadiannya berubah tiap bulan, dan seberapa dalam sumbernya.
-      </p>
-      <div class="badges">
-        <span class="badge">5.346 gempa · M &ge; 4,5</span>
-        <span class="badge">Data diakses 14 Desember 2026</span>
-        <span class="badge">Katalog USGS ComCat</span>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="masthead-title">
+        <h1>Dashboard Gempa Indonesia</h1>
+        <p class="subtitle">USGS ComCat, Jan 2020 – Des 2026 (M ≥ 4,5)</p>
+      </div>
+
+      <div class="controls">
+        <span class="controls-label" id="filter-label">Magnitudo</span>
+        <div class="segmented" role="group" aria-labelledby="filter-label">
+          <button type="button" class="seg-btn is-active" data-view="all" aria-pressed="true">M ≥ 4,5</button>
+          <button type="button" class="seg-btn" data-view="m5" aria-pressed="false">M ≥ 5,0</button>
+          <button type="button" class="seg-btn" data-view="m6" aria-pressed="false">M ≥ 6,0</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="kpis" aria-label="Ringkasan indikator">
-      <article class="kpi">
-        <span class="kpi-label">Total gempa</span>
-        <strong class="kpi-value">5.346</strong>
-        <span class="kpi-note">M &ge; 4,5 sejak Januari 2020</span>
+  <main id="konten-utama" class="wrap main">
+    <p class="sr-only" id="live-status" aria-live="polite"></p>
+
+    <section class="metrics" aria-label="Ringkasan indikator utama">
+      <div class="metric">
+        <span class="metric-label">Total gempa</span>
+        <strong class="metric-value" id="kpiTotal">5.342</strong>
+        <span class="metric-note" id="kpiTotalNote">M ≥ 4,5 (2020–2026)</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Terkuat</span>
+        <strong class="metric-value is-hazard" id="kpiTerkuat">M 7,8</strong>
+        <span class="metric-note" id="kpiTerkuatNote">Ende, 15 Agu 2026 (10 km)</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Potensi tsunami</span>
+        <strong class="metric-value" id="kpiTsunami">11</strong>
+        <span class="metric-note">Peringatan USGS</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Terasa</span>
+        <strong class="metric-value" id="kpiDirasakan">660</strong>
+        <span class="metric-note" id="kpiDirasakanNote">Rata-rata kedalaman 60 km</span>
+      </div>
+    </section>
+
+    <section class="dashboard-grid" aria-label="Visualisasi data gempa bumi">
+      <article class="panel span-12">
+        <header class="panel-head">
+          <h2>Gempa per Bulan (2020–2026)</h2>
+          <div class="panel-stat">
+            <span class="panel-stat-label">Puncak</span>
+            <strong class="panel-stat-value" id="statPuncak">Agu 2026 (271 gempa)</strong>
+          </div>
+        </header>
+        <div class="chart-frame chart-line">
+          <canvas id="chartBulanan" role="img" aria-label="Diagram garis jumlah gempa per bulan 2020 sampai 2026"></canvas>
+        </div>
       </article>
-      <article class="kpi">
-        <span class="kpi-label">Gempa terkuat</span>
-        <strong class="kpi-value">M 7,8</strong>
-        <span class="kpi-note">Ende, NTT · 15 Agustus 2026 · kedalaman 10 km</span>
+
+      <article class="panel span-7">
+        <header class="panel-head">
+          <h2>12 Wilayah Paling Aktif</h2>
+        </header>
+        <div class="chart-frame chart-bar">
+          <canvas id="chartWilayah" role="img" aria-label="Diagram batang horizontal 12 wilayah paling aktif gempa"></canvas>
+        </div>
       </article>
-      <article class="kpi">
-        <span class="kpi-label">Peringatan tsunami</span>
-        <strong class="kpi-value">11</strong>
-        <span class="kpi-note">gempa dengan bendera tsunami USGS</span>
+
+      <article class="panel span-5">
+        <header class="panel-head">
+          <h2>Kategori Kedalaman</h2>
+        </header>
+        <div class="chart-frame chart-pie">
+          <canvas id="chartKedalaman" role="img" aria-label="Diagram lingkaran kategori kedalaman episentrum"></canvas>
+        </div>
+        <ul class="data-legend" id="legendKedalaman" aria-label="Rincian kategori kedalaman"></ul>
       </article>
-      <article class="kpi">
-        <span class="kpi-label">Terasa oleh penduduk</span>
-        <strong class="kpi-value">661</strong>
-        <span class="kpi-note">gempa dengan laporan "felt"</span>
+
+      <article class="panel span-12">
+        <header class="panel-head panel-head-split">
+          <h2>Gempa per Tahun menurut Magnitudo</h2>
+          <ul class="inline-legend" id="legendTahunan" aria-label="Legenda kelas magnitudo"></ul>
+        </header>
+        <div class="chart-frame chart-stacked">
+          <canvas id="chartTahunan" role="img" aria-label="Diagram batang bertumpuk gempa per tahun menurut kelas magnitudo"></canvas>
+        </div>
+        <div class="major-strip" id="majorStrip" aria-label="Jumlah gempa M 6,0 ke atas per tahun"></div>
       </article>
     </section>
 
-    <section class="grid">
-      <article class="card span-2">
-        <header class="card-head">
-          <h2>12 Wilayah Paling Sering Terjadi Gempa</h2>
-          <p>Jumlah episentrum berdasarkan nama lokasi USGS. Jalur pertemuan lempeng di Halmahera, Maluku, dan Banda mendominasi daftar ini.</p>
-        </header>
-        <div class="chart-box tall"><canvas id="chartWilayah" role="img" aria-label="Diagram batang jumlah gempa per wilayah"></canvas></div>
-      </article>
-
-      <article class="card span-2">
-        <header class="card-head">
-          <h2>Jumlah Gempa per Bulan, 2020-2026</h2>
-          <p>Tren 84 bulan. Lonjakan mencerminkan deretan gempa susulan setelah gempa besar, misalnya rangkaian Flores dan Banda.</p>
-        </header>
-        <div class="chart-box"><canvas id="chartBulanan" role="img" aria-label="Diagram garis jumlah gempa per bulan"></canvas></div>
-      </article>
-
-      <article class="card">
-        <header class="card-head">
-          <h2>Kategori Kedalaman Episentrum</h2>
-          <p>Sebagian besar gempa bersumber dangkal, di bawah 70 km, yang paling berpotensi merusak di darat.</p>
-        </header>
-        <div class="chart-box"><canvas id="chartKedalaman" role="img" aria-label="Diagram lingkaran kategori kedalaman episentrum"></canvas></div>
-        <ul class="legend" id="legendKedalaman"></ul>
-      </article>
-
-      <article class="card">
-        <header class="card-head">
-          <h2>Gempa per Tahun menurut Kelas Magnitudo</h2>
-          <p>Sebaran kelas magnitudo tiap tahun. Batang bertumpuk menunjukkan gempa besar (M 6 ke atas) tetap terjadi hampir setiap tahun.</p>
-        </header>
-        <div class="chart-box"><canvas id="chartTahunan" role="img" aria-label="Diagram batang bertumpuk gempa per tahun menurut kelas magnitudo"></canvas></div>
-      </article>
-    </section>
-
-    <footer class="foot">
+    <footer class="footnote">
       <p>
-        Sumber data: <a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener">USGS Earthquake Catalog (ComCat)</a>.
-        Kriteria kueri: magnitudo &ge; 4,5, kotak batas Indonesia (95-141 BT, 11 LS - 6 LU), 1 Januari 2020 - 14 Desember 2026.
-        Event dengan lokasi di negara tetangga (Filipina, Timor Leste, Malaysia, Palau, PNG) disaring dari dataset.
-        Diakses 14 Desember 2026.
+        Sumber: <a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener noreferrer">USGS ComCat</a>
+        (95°–141° BT, 11° LS–6° LU), periode Jan 2020 – Des 2026 WIB, diakses 14 Des 2026.
       </p>
     </footer>
   </main>
