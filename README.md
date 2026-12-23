@@ -29,3 +29,8 @@ Visualisasi ini digunakan untuk menunjukkan proporsi gempa berdasarkan kedalaman
 
 ### 4. Stacked Bar Chart: Gempa per Tahun menurut Magnitudo
 Visualisasi ini digunakan untuk membandingkan jumlah gempa tiap tahun dari 2020 hingga 2026 berdasarkan kelas M 4,5–4,9, M 5,0–5,9, dan M 6,0+, lengkap dengan detail statistik saat hover.
+
+## Link Deployment
+
+- **Aplikasi Dashboard (Vercel):** https://dashboard-gempa-psi.vercel.app/
+- **Repository GitHub:** https://github.com/D-cat1/dashboard-gempa
